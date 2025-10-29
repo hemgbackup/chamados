@@ -1,0 +1,59 @@
+Crie um aplicativo web completo (frontend + backend) chamado "Chamados TI - Hospital Estância Morro Grande".
+
+Objetivo:
+O sistema será usado dentro da rede interna do hospital para que qualquer colaborador possa abrir chamados de TI via QR Code, sem precisar fazer login.
+
+💻 Estrutura:
+- Frontend: React + TailwindCSS
+- Backend: Node.js + Express
+- Banco de dados: SQLite (armazenado localmente)
+- Funcionalidade principal: Abertura, listagem e fechamento de chamados
+- Integração: Geração de QR Code que redireciona para a tela de abertura de chamados
+
+---
+
+📋 FUNCIONALIDADES DETALHADAS
+
+1. **Página inicial (`/abrir`)**
+   - Campos:
+     - Nome do colaborador
+     - Setor (combobox com opções: Administração, Enfermagem, Psicologia, Farmácia, Refeitório, Manutenção, Financeiro)
+     - Tipo de problema (combobox: Computador, Impressora, Internet, Sistema, Outro)
+     - Descrição do problema (textarea)
+   - Botão "Abrir chamado"
+   - Ao enviar:
+     - Salvar no banco SQLite com data e hora automáticas
+     - Exibir mensagem: “Chamado aberto com sucesso!”
+
+2. **Página administrativa (`/admin`)**
+   - Exibe todos os chamados em uma tabela:
+     - Nº do chamado
+     - Nome do colaborador
+     - Setor
+     - Tipo de problema
+     - Data/Hora
+     - Status (Aberto/Resolvido)
+   - Botão “Marcar como resolvido” altera o status no banco
+   - Atualização em tempo real a cada 10 segundos
+
+3. **QR Code**
+   - O backend gera um QR Code que aponta para `/abrir`
+   - Arquivo gerado: `qrcode_chamado.png`
+   - Impressão do QR Code para uso nos setores
+
+4. **Responsividade**
+   - Interface responsiva para celular, tablet e desktop
+   - Layout limpo e rápido, com TailwindCSS
+
+---
+
+⚙️ DEPLOY LOCAL (o Replit deve simular isso)
+- O servidor Node.js roda em `localhost:3000`
+- O frontend em `localhost:5173`
+- Ambos integrados
+- Após execução, mostrar a URL do QR Code e o link para o painel admin
+
+---
+
+🧩 DEPENDÊNCIAS
+Instalar automaticamente:
