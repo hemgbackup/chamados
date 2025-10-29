@@ -29,9 +29,9 @@ export default function AbrirChamado() {
   const createChamado = useMutation({
     mutationFn: async (data: InsertChamado) => {
       const response = await apiRequest("POST", "/api/chamados", data);
-      return response;
+      return response as any;
     },
-    onSuccess: (data) => {
+    onSuccess: (data: any) => {
       setSuccessMessage(`Chamado #${data.id.slice(0, 8)} aberto com sucesso!`);
       form.reset();
       setTimeout(() => setSuccessMessage(null), 5000);

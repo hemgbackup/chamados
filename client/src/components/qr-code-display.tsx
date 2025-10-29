@@ -7,7 +7,7 @@ import { useState } from "react";
 export function QRCodeDisplay() {
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const { data: qrData, isLoading } = useQuery({
+  const { data: qrData, isLoading } = useQuery<{ url: string; qrCodeDataUrl: string; message: string }>({
     queryKey: ["/api/qrcode"],
     staleTime: Infinity,
   });

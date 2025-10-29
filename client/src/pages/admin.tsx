@@ -32,15 +32,15 @@ export default function Admin() {
     },
   });
 
-  const getTimeSinceUpdate = () => {
-    const seconds = Math.floor((new Date().getTime() - lastUpdate.getTime()) / 1000);
-    if (seconds < 10) return "agora mesmo";
-    return `há ${seconds}s`;
-  };
-
-  const [currentTime, setCurrentTime] = useState(getTimeSinceUpdate());
+  const [currentTime, setCurrentTime] = useState("agora mesmo");
 
   useEffect(() => {
+    const getTimeSinceUpdate = () => {
+      const seconds = Math.floor((new Date().getTime() - lastUpdate.getTime()) / 1000);
+      if (seconds < 10) return "agora mesmo";
+      return `há ${seconds}s`;
+    };
+
     const timer = setInterval(() => {
       setCurrentTime(getTimeSinceUpdate());
     }, 1000);
