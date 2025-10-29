@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertChamadoSchema, SETORES, TIPOS_PROBLEMA, type InsertChamado } from "@shared/schema";
+import { insertChamadoSchema, SETORES, TIPOS_PROBLEMA, PRIORIDADES, PRIORIDADE_LABELS, type InsertChamado } from "@shared/schema";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ export default function AbrirChamado() {
       setor: undefined,
       tipoproblema: undefined,
       descricao: "",
+      prioridade: "media",
     },
   });
 
@@ -149,6 +150,33 @@ export default function AbrirChamado() {
                           {TIPOS_PROBLEMA.map((tipo) => (
                             <SelectItem key={tipo} value={tipo} data-testid={`option-tipo-${tipo}`}>
                               {tipo}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="prioridade"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-sm font-medium">
+                        Prioridade <span className="text-destructive">*</span>
+                      </FormLabel>
+                      <Select onValueChange={field.onChange} value={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="h-12" data-testid="select-prioridade">
+                            <SelectValue placeholder="Selecione a prioridade" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {PRIORIDADES.map((prioridade) => (
+                            <SelectItem key={prioridade} value={prioridade} data-testid={`option-prioridade-${prioridade}`}>
+                              {PRIORIDADE_LABELS[prioridade]}
                             </SelectItem>
                           ))}
                         </SelectContent>

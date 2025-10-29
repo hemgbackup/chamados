@@ -2,10 +2,11 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
 import { apiRequest } from "@/lib/queryClient";
 import type { Chamado } from "@shared/schema";
+import { PRIORIDADE_LABELS } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Check, Clock, Inbox, Activity } from "lucide-react";
+import { Check, Clock, Inbox, Activity, AlertCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -128,6 +129,9 @@ export default function Admin() {
                         <th className="text-left py-4 px-6 text-sm font-semibold text-foreground w-36">
                           Tipo
                         </th>
+                        <th className="text-left py-4 px-6 text-sm font-semibold text-foreground w-32">
+                          Prioridade
+                        </th>
                         <th className="text-left py-4 px-6 text-sm font-semibold text-foreground w-44">
                           Data/Hora
                         </th>
@@ -165,6 +169,22 @@ export default function Admin() {
                             <span className="text-sm text-foreground" data-testid={`text-tipo-${chamado.id}`}>
                               {chamado.tipoproblema}
                             </span>
+                          </td>
+                          <td className="py-4 px-6">
+                            <Badge
+                              variant={
+                                chamado.prioridade === "urgente" || chamado.prioridade === "alta"
+                                  ? "destructive"
+                                  : chamado.prioridade === "media"
+                                  ? "secondary"
+                                  : "default"
+                              }
+                              className="rounded-full"
+                              data-testid={`badge-prioridade-${chamado.id}`}
+                            >
+                              {chamado.prioridade === "urgente" && <AlertCircle className="w-3 h-3 mr-1" />}
+                              {PRIORIDADE_LABELS[chamado.prioridade]}
+                            </Badge>
                           </td>
                           <td className="py-4 px-6">
                             <span className="text-xs text-muted-foreground" data-testid={`text-data-${chamado.id}`}>
@@ -232,6 +252,23 @@ export default function Admin() {
                         <p className="text-xs text-muted-foreground mb-1">Tipo</p>
                         <p className="text-foreground">{chamado.tipoproblema}</p>
                       </div>
+                    </div>
+
+                    <div>
+                      <p className="text-xs text-muted-foreground mb-1">Prioridade</p>
+                      <Badge
+                        variant={
+                          chamado.prioridade === "urgente" || chamado.prioridade === "alta"
+                            ? "destructive"
+                            : chamado.prioridade === "media"
+                            ? "secondary"
+                            : "default"
+                        }
+                        className="rounded-full"
+                      >
+                        {chamado.prioridade === "urgente" && <AlertCircle className="w-3 h-3 mr-1" />}
+                        {PRIORIDADE_LABELS[chamado.prioridade]}
+                      </Badge>
                     </div>
 
                     <div>

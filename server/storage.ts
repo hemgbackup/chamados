@@ -1,4 +1,6 @@
-import { type Chamado, type InsertChamado } from "@shared/schema";
+import { type Chamado, type InsertChamado, chamados } from "@shared/schema";
+import { db } from "./db";
+import { eq, desc } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -8,13 +10,7 @@ export interface IStorage {
   updateChamadoStatus(id: string, status: string): Promise<Chamado | undefined>;
 }
 
-export class MemStorage implements IStorage {
-  private chamados: Map<string, Chamado>;
-
-  constructor() {
-    this.chamados = new Map();
-  }
-
+export class DatabaseStorage implements IStorage {
   async createChamado(insertChamado: InsertChamado): Promise<Chamado> {
     const id = randomUUID();
     const chamado: Chamado = {
@@ -23,29 +19,42 @@ export class MemStorage implements IStorage {
       dataHora: new Date(),
       status: "aberto",
     };
-    this.chamados.set(id, chamado);
-    return chamado;
+    
+    const [created] = await db
+      .insert(chamados)
+      .values(chamado)
+      .returning();
+    
+    return created;
   }
 
   async getAllChamados(): Promise<Chamado[]> {
-    return Array.from(this.chamados.values()).sort(
-      (a, b) => new Date(b.dataHora).getTime() - new Date(a.dataHora).getTime()
-    );
+    const result = await db
+      .select()
+      .from(chamados)
+      .orderBy(desc(chamados.dataHora));
+    
+    return result;
   }
 
   async getChamadoById(id: string): Promise<Chamado | undefined> {
-    return this.chamados.get(id);
+    const [chamado] = await db
+      .select()
+      .from(chamados)
+      .where(eq(chamados.id, id));
+    
+    return chamado || undefined;
   }
 
   async updateChamadoStatus(id: string, status: string): Promise<Chamado | undefined> {
-    const chamado = this.chamados.get(id);
-    if (!chamado) {
-      return undefined;
-    }
-    const updatedChamado = { ...chamado, status };
-    this.chamados.set(id, updatedChamado);
-    return updatedChamado;
+    const [updated] = await db
+      .update(chamados)
+      .set({ status })
+      .where(eq(chamados.id, id))
+      .returning();
+    
+    return updated || undefined;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
